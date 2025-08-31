@@ -1,0 +1,502 @@
+{
+  "info": {
+    "name": "User Management API",
+    "description": "A comprehensive Node.js RESTful API for user management with SQLite database integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"John Doe\",\n  \"mob_num\": \"+911234567890\",\n  \"pan_num\": \"ABCDE1234F\",\n  \"manager_id\": \"550e8400-e29b-41d4-a716-446655440001\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/create_user",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "create_user"]
+        }
+      }
+    },
+    {
+      "name": "Create User - Error Cases",
+      "item": [
+        {
+          "name": "Missing Required Fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"John Doe\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/create_user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "create_user"]
+            }
+          }
+        },
+        {
+          "name": "Invalid Mobile Number",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"John Doe\",\n  \"mob_num\": \"123\",\n  \"pan_num\": \"ABCDE1234F\",\n  \"manager_id\": \"550e8400-e29b-41d4-a716-446655440001\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/create_user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "create_user"]
+            }
+          }
+        },
+        {
+          "name": "Invalid PAN Number",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"John Doe\",\n  \"mob_num\": \"+911234567890\",\n  \"pan_num\": \"INVALID\",\n  \"manager_id\": \"550e8400-e29b-41d4-a716-446655440001\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/create_user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "create_user"]
+            }
+          }
+        },
+        {
+          "name": "Invalid Manager ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"John Doe\",\n  \"mob_num\": \"+911234567890\",\n  \"pan_num\": \"ABCDE1234F\",\n  \"manager_id\": \"invalid-uuid\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/create_user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "create_user"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/get_users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "get_users"]
+            }
+          }
+        },
+        {
+          "name": "Get User by Mobile Number",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mob_num\": \"1234567890\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/get_users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "get_users"]
+            }
+          }
+        },
+        {
+          "name": "Get Users by Manager",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"manager_id\": \"550e8400-e29b-41d4-a716-446655440001\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/get_users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "get_users"]
+            }
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"{{user_id}}\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/get_users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "get_users"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update User",
+      "item": [
+        {
+          "name": "Update User Name",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_ids\": [\"{{user_id}}\"],\n  \"update_data\": {\n    \"full_name\": \"John Updated Doe\"\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/update_user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "update_user"]
+            }
+          }
+        },
+        {
+          "name": "Update Multiple Fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_ids\": [\"{{user_id}}\"],\n  \"update_data\": {\n    \"full_name\": \"John Final Doe\",\n    \"mob_num\": \"1122334455\",\n    \"pan_num\": \"FGHIJ6789K\"\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/update_user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "update_user"]
+            }
+          }
+        },
+        {
+          "name": "Update Manager",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_ids\": [\"{{user_id}}\"],\n  \"update_data\": {\n    \"manager_id\": \"550e8400-e29b-41d4-a716-446655440002\"\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/update_user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "update_user"]
+            }
+          }
+        },
+        {
+          "name": "Bulk Update Users",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_ids\": [\"{{user_id}}\", \"{{user_id2}}\"],\n  \"update_data\": {\n    \"manager_id\": \"550e8400-e29b-41d4-a716-446655440003\"\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/update_user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "update_user"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update User - Error Cases",
+      "item": [
+        {
+          "name": "Invalid User IDs",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_ids\": [\"invalid-uuid\"],\n  \"update_data\": {\n    \"full_name\": \"Test\"\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/update_user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "update_user"]
+            }
+          }
+        },
+        {
+          "name": "Empty Update Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_ids\": [\"550e8400-e29b-41d4-a716-446655440001\"],\n  \"update_data\": {}\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/update_user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "update_user"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete User",
+      "item": [
+        {
+          "name": "Delete by User ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"{{user_id}}\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/delete_user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "delete_user"]
+            }
+          }
+        },
+        {
+          "name": "Delete by Mobile Number",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mob_num\": \"1234567890\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/delete_user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "delete_user"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete User - Error Cases",
+      "item": [
+        {
+          "name": "Missing User ID and Mobile",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/delete_user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "delete_user"]
+            }
+          }
+        },
+        {
+          "name": "Non-existent User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"550e8400-e29b-41d4-a716-446655440999\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/delete_user",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "delete_user"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "user_id",
+      "value": "550e8400-e29b-41d4-a716-446655440001",
+      "type": "string"
+    },
+    {
+      "key": "user_id2",
+      "value": "550e8400-e29b-41d4-a716-446655440002",
+      "type": "string"
+    }
+  ]
+}

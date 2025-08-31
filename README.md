@@ -1,204 +1,444 @@
-# EduBoard - Student Progress Dashboard
+# User Management API
 
-A modern, responsive student dashboard UI built with HTML and CSS that simulates a real educational portal displaying academic data, grades, attendance, progress, deadlines, and personal information.
+A comprehensive Node.js RESTful API for user management with SQLite database integration, featuring robust validation, error handling, and logging.
 
-## 🎯 Features
+## Features
 
-### Layout Structure
-- **Sidebar Navigation**: Fixed sidebar with navigation links (Dashboard, Subjects, Attendance, Profile, Settings)
-- **Top Header**: Student profile information with notifications and avatar
-- **Main Content Area**: Organized sections with cards, tables, and responsive layout
+- **CRUD Operations**: Create, Read, Update, and Delete users
+- **Data Validation**: Comprehensive validation for mobile numbers, PAN numbers, and UUIDs
+- **Error Handling**: Robust error handling with meaningful error messages
+- **Logging**: Winston-based logging with file and console output
+- **Database**: SQLite database with proper indexing and relationships
+- **Security**: Helmet.js for security headers and CORS support
+- **Modular Architecture**: Clean separation of concerns with services, routes, and utilities
 
-### Dashboard Sections
+## Installation
 
-#### 1. Student Overview Cards
-- **GPA**: Current grade point average with semester comparison
-- **Attendance**: Percentage with monthly improvement tracking
-- **Assignments Due**: Number of pending assignments with urgency indicators
-- **Total Credits**: Progress towards graduation requirements
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd task-manager
+   ```
 
-#### 2. Subject Progress Table
-- Comprehensive table showing all subjects
-- Progress bars with completion percentages
-- Instructor information
-- Current grades and performance status
-- Subject-specific icons for visual identification
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-#### 3. Upcoming Deadlines
-- Chronologically ordered assignment deadlines
-- Date badges with day and month display
-- Urgency indicators for approaching deadlines
-- Subject and assignment type information
+3. **Start the server**
+   ```bash
+   # Development mode with auto-restart
+   npm run dev
+   
+   # Production mode
+   npm start
+   ```
 
-#### 4. Student Profile Information
-- Complete student details including:
-  - Name, Student ID, Academic Year
-  - Contact information (Email, Phone)
-  - Academic details (College, Department)
-  - Address and enrollment information
+The server will start on `http://localhost:3000` by default.
 
-### Design Features
+## API Endpoints
 
-#### Modern UI Elements
-- **Gradient Backgrounds**: Beautiful gradient combinations for visual appeal
-- **Card-based Layout**: Clean, organized information presentation
-- **Progress Bars**: CSS-only animated progress indicators
-- **Status Badges**: Color-coded performance indicators
-- **Hover Effects**: Interactive elements with smooth transitions
+### Base URL
+```
+http://localhost:3000/api
+```
 
-#### Color Palette
-- **Primary**: Blue gradients (#667eea to #764ba2)
-- **Secondary**: Various gradient combinations for different sections
-- **Background**: Light gray (#f5f7fa)
-- **Text**: Dark gray (#2c3e50) with muted accents (#7f8c8d)
+### 1. Create User
+**Endpoint:** `POST /api/create_user`
 
-#### Typography
-- **Font Family**: Segoe UI with fallbacks
-- **Hierarchy**: Clear typographic scale for headings and content
-- **Readability**: Optimized line heights and spacing
+**Payload:**
+```json
+{
+  "full_name": "John Doe",
+  "mob_num": "+911234567890",
+  "pan_num": "ABCDE1234F",
+  "manager_id": "550e8400-e29b-41d4-a716-446655440001"
+}
+```
 
-## 📱 Responsive Design
+**Validations:**
+- `full_name`: Required, non-empty string
+- `mob_num`: Valid 10-digit mobile number (supports +91, 0 prefixes)
+- `pan_num`: Valid PAN format (ABCDE1234F)
+- `manager_id`: Valid UUID v4, must exist and be active
 
-### Breakpoints
-- **Desktop**: 1200px+ (Full layout with sidebar)
-- **Tablet**: 768px - 1199px (Adapted layout)
-- **Mobile**: 480px - 767px (Stacked layout)
-- **Small Mobile**: <480px (Compact layout)
+**Response:**
+```json
+{
+  "success": true,
+  "message": "User created successfully",
+  "data": {
+    "user_id": "generated-uuid",
+    "full_name": "John Doe",
+    "mob_num": "1234567890",
+    "pan_num": "ABCDE1234F",
+    "manager_id": "550e8400-e29b-41d4-a716-446655440001"
+  }
+}
+```
 
-### Mobile Adaptations
-- Sidebar becomes collapsible on mobile
-- Cards stack vertically
-- Tables become scrollable
-- Two-column layouts stack to single column
-- Optimized spacing and typography for small screens
+### 2. Get Users
+**Endpoint:** `POST /api/get_users`
 
-## ♿ Accessibility Features
+**Payload (Optional):**
+```json
+{
+  "user_id": "uuid-v4",
+  "mob_num": "1234567890",
+  "manager_id": "uuid-v4"
+}
+```
 
-### Semantic HTML
-- Proper use of semantic tags (`<nav>`, `<main>`, `<section>`, `<article>`)
-- Meaningful heading hierarchy
-- Alt attributes for all images and icons
+**Functionality:**
+- Returns all users if no filters provided
+- Returns specific user when `user_id` or `mob_num` provided
+- Returns all users managed by specific manager when `manager_id` provided
 
-### Accessibility Enhancements
-- **Focus Indicators**: Clear focus states for keyboard navigation
-- **Color Contrast**: WCAG compliant color combinations
-- **Reduced Motion**: Respects user's motion preferences
-- **High Contrast**: Support for high contrast mode
-- **Screen Reader**: Proper ARIA labels and semantic structure
+**Response:**
+```json
+{
+  "success": true,
+  "users": [
+    {
+      "user_id": "uuid-v4",
+      "full_name": "John Doe",
+      "mob_num": "1234567890",
+      "pan_num": "ABCDE1234F",
+      "manager_id": "550e8400-e29b-41d4-a716-446655440001",
+      "is_active": 1,
+      "created_at": "2024-01-01T10:00:00.000Z",
+      "updated_at": "2024-01-01T10:00:00.000Z",
+      "manager_is_active": 1
+    }
+  ]
+}
+```
 
-### Interactive Elements
-- Hover and focus states for all clickable elements
-- Smooth transitions and animations
-- Clear visual feedback for user interactions
+### 3. Delete User
+**Endpoint:** `POST /api/delete_user`
 
-## 🛠️ Technical Implementation
+**Payload:**
+```json
+{
+  "user_id": "uuid-v4"
+}
+```
+OR
+```json
+{
+  "mob_num": "1234567890"
+}
+```
 
-### CSS Features
-- **Flexbox & Grid**: Modern layout techniques
-- **CSS Custom Properties**: Consistent theming
-- **Media Queries**: Responsive breakpoints
-- **CSS Gradients**: Beautiful visual effects
-- **Box Shadows**: Depth and elevation
-- **Transitions**: Smooth animations
+**Response:**
+```json
+{
+  "success": true,
+  "message": "User deleted successfully"
+}
+```
 
-### Performance Optimizations
-- **Efficient Selectors**: Optimized CSS selectors
-- **Minimal Dependencies**: Only Font Awesome for icons
-- **Optimized Images**: Placeholder images for demonstration
-- **Clean Code**: Well-organized and commented CSS
+### 4. Update User
+**Endpoint:** `POST /api/update_user`
 
-## 📁 File Structure
+**Payload:**
+```json
+{
+  "user_ids": ["uuid-v4", "uuid-v4"],
+  "update_data": {
+    "full_name": "Jane Doe",
+    "mob_num": "0987654321",
+    "pan_num": "FGHIJ6789K",
+    "manager_id": "550e8400-e29b-41d4-a716-446655440002"
+  }
+}
+```
+
+**Special Handling:**
+- When updating `manager_id`, existing manager relationships are deactivated and new entries created
+- Supports bulk updates for multiple users
+- Validates all fields before updating
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Users updated successfully",
+  "data": {
+    "updated_users": 2,
+    "update_data": {
+      "full_name": "Jane Doe",
+      "mob_num": "0987654321",
+      "pan_num": "FGHIJ6789K",
+      "manager_id": "550e8400-e29b-41d4-a716-446655440002"
+    }
+  }
+}
+```
+
+## Database Schema
+
+### Managers Table
+```sql
+CREATE TABLE managers (
+  manager_id TEXT PRIMARY KEY,
+  is_active BOOLEAN DEFAULT 1,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+### Users Table
+```sql
+CREATE TABLE users (
+  user_id TEXT PRIMARY KEY,
+  full_name TEXT NOT NULL,
+  mob_num TEXT NOT NULL UNIQUE,
+  pan_num TEXT NOT NULL UNIQUE,
+  manager_id TEXT,
+  is_active BOOLEAN DEFAULT 1,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (manager_id) REFERENCES managers (manager_id)
+);
+```
+
+### Indexes
+- `idx_users_mob_num`: Index on mobile number for fast lookups
+- `idx_users_manager_id`: Index on manager ID for relationship queries
+- `idx_users_is_active`: Index on active status for filtering
+
+### Sample Data
+The application comes with pre-loaded sample managers:
+- `550e8400-e29b-41d4-a716-446655440001` (Active)
+- `550e8400-e29b-41d4-a716-446655440002` (Active)
+- `550e8400-e29b-41d4-a716-446655440003` (Active)
+- `550e8400-e29b-41d4-a716-446655440004` (Inactive)
+
+## Validation Rules
+
+### Mobile Number
+- Must be 10 digits
+- Supports prefixes: +91, 0
+- Must start with 6, 7, 8, or 9
+- Automatically normalized before storage
+
+### PAN Number
+- Format: ABCDE1234F (5 letters + 4 digits + 1 letter)
+- Automatically converted to uppercase
+- Spaces are removed
+
+### UUID
+- Must be valid UUID v4 format
+- Used for user_id and manager_id
+
+## Error Handling
+
+The API returns consistent error responses:
+
+```json
+{
+  "success": false,
+  "error": "Detailed error message"
+}
+```
+
+Common error scenarios:
+- Missing required fields
+- Invalid data formats
+- Duplicate mobile/PAN numbers
+- Non-existent managers
+- Database errors
+
+## Logging
+
+The application uses Winston for comprehensive logging:
+
+- **Console Logging**: Colored output for development
+- **File Logging**: 
+  - `logs/app.log`: All application logs
+  - `logs/error.log`: Error-level logs only
+- **Log Rotation**: 5MB max file size, 5 files max
+
+Log levels include:
+- `info`: General application flow
+- `warn`: Validation failures, business logic issues
+- `error`: System errors, database failures
+
+## Project Structure
 
 ```
 task-manager/
-├── index.html          # Main HTML structure
-├── styles.css          # Complete CSS styling
-└── README.md          # Project documentation
+├── server.js              # Main application entry point
+├── package.json           # Dependencies and scripts
+├── README.md             # This file
+├── database/
+│   └── database.js       # Database configuration and initialization
+├── routes/
+│   └── userRoutes.js     # API route handlers
+├── services/
+│   └── userService.js    # Business logic layer
+├── utils/
+│   ├── logger.js         # Winston logger configuration
+│   └── validation.js     # Data validation utilities
+├── data/
+│   └── user_management.db # SQLite database file
+└── logs/
+    ├── app.log           # Application logs
+    └── error.log         # Error logs
 ```
 
-## 🚀 Getting Started
+## Testing the API
 
-1. **Clone or Download** the project files
-2. **Open** `index.html` in a modern web browser
-3. **View** the dashboard in different screen sizes to see responsive behavior
+### Using curl
 
-### Browser Compatibility
-- Chrome 60+
-- Firefox 55+
-- Safari 12+
-- Edge 79+
-
-## 🎨 Customization
-
-### Colors
-Modify the CSS custom properties in `styles.css` to change the color scheme:
-
-```css
-/* Primary colors */
---primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
---secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+1. **Create a user:**
+```bash
+curl -X POST http://localhost:3000/api/create_user \
+  -H "Content-Type: application/json" \
+  -d '{
+    "full_name": "John Doe",
+    "mob_num": "+911234567890",
+    "pan_num": "ABCDE1234F",
+    "manager_id": "550e8400-e29b-41d4-a716-446655440001"
+  }'
 ```
 
-### Layout
-Adjust the grid and flexbox properties to modify the layout structure:
+2. **Get all users:**
+```bash
+curl -X POST http://localhost:3000/api/get_users \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
 
-```css
-/* Card grid */
-.overview-cards {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+3. **Get user by mobile number:**
+```bash
+curl -X POST http://localhost:3000/api/get_users \
+  -H "Content-Type: application/json" \
+  -d '{"mob_num": "1234567890"}'
+```
+
+4. **Update user:**
+```bash
+curl -X POST http://localhost:3000/api/update_user \
+  -H "Content-Type: application/json" \
+  -d '{
+    "user_ids": ["user-uuid-here"],
+    "update_data": {
+      "full_name": "Jane Doe"
+    }
+  }'
+```
+
+5. **Delete user:**
+```bash
+curl -X POST http://localhost:3000/api/delete_user \
+  -H "Content-Type: application/json" \
+  -d '{"user_id": "user-uuid-here"}'
+```
+
+### Using Postman
+
+Import the following collection:
+
+```json
+{
+  "info": {
+    "name": "User Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:3000/api/create_user",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"John Doe\",\n  \"mob_num\": \"+911234567890\",\n  \"pan_num\": \"ABCDE1234F\",\n  \"manager_id\": \"550e8400-e29b-41d4-a716-446655440001\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Users",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:3000/api/get_users",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Delete User",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:3000/api/delete_user",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"user-uuid-here\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Update User",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "http://localhost:3000/api/update_user",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_ids\": [\"user-uuid-here\"],\n  \"update_data\": {\n    \"full_name\": \"Jane Doe\"\n  }\n}"
+        }
+      }
+    }
+  ]
 }
 ```
 
-### Typography
-Update font families and sizes in the CSS variables:
+## Health Check
 
-```css
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+Check if the API is running:
+```bash
+curl http://localhost:3000/health
+```
+
+Response:
+```json
+{
+  "status": "OK",
+  "message": "User Management API is running"
 }
 ```
 
-## 📊 Data Structure
+## Environment Variables
 
-The dashboard uses sample data for demonstration. In a real implementation, this would be populated from:
+- `PORT`: Server port (default: 3000)
+- `NODE_ENV`: Environment mode (development/production)
+- `LOG_LEVEL`: Logging level (default: info)
 
-- **Student Information System (SIS)**
-- **Learning Management System (LMS)**
-- **Attendance Tracking System**
-- **Grade Management System**
+## Dependencies
 
-### Sample Data Fields
-- Student personal information
-- Academic records and grades
-- Attendance statistics
-- Assignment deadlines
-- Course progress tracking
+- **express**: Web framework
+- **sqlite3**: SQLite database driver
+- **uuid**: UUID generation
+- **winston**: Logging library
+- **cors**: Cross-origin resource sharing
+- **helmet**: Security headers
+- **nodemon**: Development auto-restart (dev dependency)
 
-## 🔮 Future Enhancements
+## Contributing
 
-### Potential Features
-- **Interactive Charts**: JavaScript-powered data visualizations
-- **Real-time Updates**: Live data integration
-- **Dark Mode**: Toggle between light and dark themes
-- **Export Functionality**: PDF/Excel report generation
-- **Notifications**: Real-time alert system
-- **Calendar Integration**: Sync with external calendars
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
 
-### Technical Improvements
-- **JavaScript Framework**: React/Vue.js integration
-- **Backend API**: RESTful API for data management
-- **Database**: Student data storage and retrieval
-- **Authentication**: Secure login system
-- **Progressive Web App**: PWA capabilities
+## License
 
-## 📝 License
-
-This project is created for educational purposes and can be freely used and modified.
-
-## 🤝 Contributing
-
-Feel free to submit issues, feature requests, or pull requests to improve the dashboard.
-
----
-
-**EduBoard** - Empowering students with comprehensive academic insights through modern, accessible, and responsive design.
+MIT License - see LICENSE file for details.
